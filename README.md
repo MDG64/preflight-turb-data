@@ -1,7 +1,7 @@
 # preflight-turb-data
 
 Grille de turbulence et de vent en altitude, publiée pour
-[Preflight Lens](https://notam.feyndev.com).
+[Preflight Lens](https://preflightlens.com).
 
 Ce dépôt ne contient **que des données générées**. Il n'y a pas de code ici :
 le calcul vit dans le dépôt applicatif, privé.
@@ -14,7 +14,10 @@ d'historique qui grossit.
 
 ```
 index.json          le cycle, les échéances, la grille, le pavage, l'encodage
-hNNN/rRcC.png       indice de turbulence, un octet par point (EDR x 100)
+FLxxx/hNNN.png      indice de turbulence par niveau, un octet par point (EDR x 100)
+STACK/hNNN.png      les niveaux empilés, sur une maille réduite
+MWT/hNNN.png        ondes de relief
+CONV/hNNN.png       convection : base, sommet, vigueur
 WIND/hNNN/rRcC.png  vent et écart ISA, trois plans (u, v, dT)
 ```
 
@@ -26,7 +29,7 @@ https://raw.githubusercontent.com/MDG64/preflight-turb-data/turb-data/index.json
 
 ## Rythme
 
-Quatre fois par jour, à HH+4 h 20 des cycles GFS 00/06/12/18 Z. Le cycle
+Deux fois par jour, au plus tôt à HH+4 h 20 des cycles GFS 00 et 12 Z. Le cycle
 effectivement publié est écrit dans `index.json` — c'est lui qui fait foi, pas
 l'horodatage du commit.
 
@@ -34,13 +37,12 @@ l'horodatage du commit.
 
 Les champs bruts viennent du **Global Forecast System de la NOAA**
 (NCEP, GFS 0,25°), production du gouvernement des États-Unis : domaine public,
-libre de réutilisation. La transformation appliquée (indice de type Ellrod
-calibré, réduction à un octet, pavage) est publiée ici sous la même liberté
-d'usage — reprenez-la si elle vous sert.
+libre de réutilisation à la source.
 
-Ce qui n'est **pas** couvert par cette phrase : l'application Preflight Lens,
-son code et ses autres bases de données, qui restent
-« tous droits réservés ».
+La grille calculée à partir de ces champs (indice de turbulence calibré,
+réduction à un octet, pavage) est publiée ici pour le seul fonctionnement de
+Preflight Lens. Elle est, comme l'application, son code et ses autres bases de
+données, sous « tous droits réservés » : pas de réutilisation sans accord.
 
 ## Avertissement
 
